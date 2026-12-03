@@ -1,0 +1,67 @@
+# Cấu hình build iOS trên Codemagic — build, ký và đẩy lên TestFlight.
+#
+# Trước khi chạy, thay 2 chỗ có dấu  <-- THAY  ở dưới:
+#   1. integrations.app_store_connect: tên API key bạn đặt trong
+#      Codemagic > Team settings > Integrations > Developer Portal.
+#   2. APP_ID: Apple ID (dãy số) của app, xem trong App Store Connect >
+#      App của bạn > App Information > General Information > Apple ID.
+
+workflows:
+  ios-release:
+    name: iOS – TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    integrations:
+      app_store_connect: CodemagicKey # <-- THAY: tên API key trong Codemagic
+
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.mathkids.balloonMath
+      vars:
+        APP_ID: 0000000000 # <-- THAY: Apple ID của app (dãy số)
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+
+    triggering:
+      events:
+        - tag # chỉ build khi bạn tạo tag, ví dụ: v1.0.0
+      tag_patterns:
+        - pattern: "v*"
+
+    scripts:
+      - name: Cài package Flutter
+        script: flutter pub get
+
+      - name: Kiểm tra code
+        script: flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Chạy test
+        script: flutter test
+
+      - name: Cài CocoaPods
+        script: find . -name "Podfile" -execdir pod install \;
+
+      - name: Áp chứng chỉ ký vào project Xcode
+        script: xcode-project use-profiles
+
+      - name: Build IPA
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_ID" 2>/dev/null || echo 0)
+          BUILD_NUMBER=$((${LATEST:-0} + 1))
+          echo "Build number: $BUILD_NUMBER"
+          flutter build ipa --release \
+            --build-number=$BUILD_NUMBER \
+            --export-options-plist=/Users/builder/export_options.plist
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - flutter_drive.log
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

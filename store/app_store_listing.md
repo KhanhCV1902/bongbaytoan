@@ -1,0 +1,106 @@
+# Bóng Bay Toán — Nội dung điền vào App Store Connect (bản 1.0)
+
+Copy từng mục vào App Store Connect. Chỗ `[...]` là chỗ bạn tự điền.
+
+---
+
+## 1. App Information (thông tin chung)
+
+| Mục | Giá trị |
+|---|---|
+| Name (tối đa 30) | `Bóng Bay Toán` |
+| Subtitle (tối đa 30) | `Bé luyện tính nhẩm lớp 1–5` |
+| Bundle ID | `com.mathkids.balloonMath` |
+| Primary Language | Vietnamese |
+| Primary Category | **Education** |
+| Secondary Category | **Games → Educational** (Games → Family cũng được) |
+| Content Rights | "This app does not contain, show, or access third-party content" (âm thanh do chính project tạo ra bằng `tool/generate_sounds.dart`) |
+| Age Rating | Xem mục 4 |
+
+## 2. Pricing and Availability
+
+- Price: **Free**
+- Availability: tất cả quốc gia (hoặc chỉ Việt Nam nếu bạn muốn)
+
+## 3. App Privacy
+
+- "Do you or your third-party partners collect data from this app?" → **No, we do not collect data from this app**
+- Privacy Policy URL: `https://[github-username].github.io/[ten-repo]/privacy.html`
+
+## 4. Age Rating (bảng câu hỏi)
+
+- Trả lời **None / No** cho mọi câu về bạo lực, nội dung người lớn, cờ bạc, thuốc lá/rượu, kinh dị, ngôn từ thô tục…
+- Unrestricted web access: **No**
+- User-generated content / chat / messaging: **No**
+- Advertising: **No**
+- In-app purchases: **No**
+- **Made for Kids: Yes → nhóm tuổi 6–8**
+
+Kết quả mong đợi: **4+**, có nhãn Kids 6–8.
+
+## 5. Version 1.0 — Trang hiển thị trên store
+
+**Support URL:** `https://[github-username].github.io/[ten-repo]/`
+
+**Marketing URL:** (để trống)
+
+**Copyright:** `2026 [Tên của bạn]`
+
+**Keywords** (94 byte, giới hạn 100; không cần lặp "bóng bay", "toán" vì đã có trong tên):
+
+```
+tính nhẩm,học toán,cộng trừ,nhân chia,lớp 1,lớp 2,lớp 3,bé học,giáo dục
+```
+
+**Promotional Text** (tối đa 170, sửa được bất cứ lúc nào không cần duyệt lại):
+
+```
+Chạm đúng quả bóng mang đáp án! Bé luyện cộng, trừ, nhân, chia qua 5 hòn đảo phiêu lưu đầy màu sắc. Miễn phí, không quảng cáo, chơi không cần mạng.
+```
+
+**Description** (tối đa 4000):
+
+```
+Bóng Bay Toán giúp bé luyện tính nhẩm theo cách vui nhất: phép tính hiện trên màn hình, những quả bóng bay mang các đáp án bay lên, và bé chạm thật nhanh vào quả bóng đúng!
+
+PHIÊU LƯU 5 HÒN ĐẢO
+Từ Đảo Kẹo Ngọt, Đảo Rừng Xanh, Đảo San Hô, Đảo Núi Lửa đến Đảo Mây Trời — mỗi đảo ứng với một lớp, từ Lớp 1 đến Lớp 5. Vượt qua từng màn, thu thập sao, hạ màn trùm cuối đảo để nhận vương miện và trở thành Vua Toán Học!
+
+LUYỆN TẬP THEO Ý THÍCH
+Bé (hoặc ba mẹ) chọn phép tính muốn luyện — Cộng, Trừ, Nhân, Chia hoặc Trộn — và độ khó Dễ, Vừa, Khó. Càng khó, bóng càng nhiều và bay càng nhanh.
+
+VÌ SAO BA MẸ YÊN TÂM
+• Miễn phí hoàn toàn
+• Không quảng cáo, không mua hàng trong ứng dụng
+• Không thu thập bất kỳ dữ liệu nào của bé
+• Chơi được khi không có mạng
+• Có thể tắt nhạc nền và âm thanh
+
+Bóng Bay Toán phù hợp cho học sinh tiểu học muốn luyện phản xạ tính nhẩm mỗi ngày — chỉ vài phút mỗi lượt chơi.
+```
+
+**What's New** (bản 1.0 không cần).
+
+## 6. App Review Information (gửi cho người duyệt của Apple — viết tiếng Anh)
+
+- Sign-in required: **No**
+- Contact: `[Họ tên]`, `[Số điện thoại có mã +84]`, `[Email]`
+- Notes:
+
+```
+Bóng Bay Toán is a mental-math game for primary school children (grades 1–5), in Vietnamese.
+How to play: a math problem is shown at the top; balloons carrying possible answers float up from the bottom; tap the balloon with the correct answer.
+- "Phiêu lưu" (Adventure): a map of 5 islands with levels for grades 1–5. Levels unlock in order.
+- "Luyện tập" (Practice): choose an operation and a difficulty, then tap "CHƠI NGAY" (Play).
+The app has no account, no ads, no in-app purchases, no third-party SDKs, no external links, and makes no network requests. Progress is stored locally on the device only.
+```
+
+## 7. Screenshots
+
+Bắt buộc **iPhone 6.9"**: 1320 × 2868 px (hoặc bộ 6.5": 1284 × 2778 px). Cần 3–10 ảnh, ảnh dọc.
+Gợi ý 5 ảnh: màn hình chính · bản đồ 5 đảo · đang chơi (bóng bay lên) · màn kết quả có sao/vương miện · chọn phép tính ở chế độ Luyện tập.
+
+Cách chụp đúng kích thước ngay trên Windows (không cần iPhone):
+1. `flutter run -d chrome`
+2. Trong Chrome bấm F12 → biểu tượng điện thoại (Toggle device toolbar) → **Dimensions: Edit… → Add custom device**: Width `440`, Height `956`, Device pixel ratio `3` → chọn thiết bị đó.
+3. Chơi tới màn muốn chụp → bấm `Ctrl+Shift+P` → gõ **Capture screenshot** → được ảnh đúng 1320 × 2868.
