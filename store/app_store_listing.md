@@ -98,9 +98,18 @@ The app has no account, no ads, no in-app purchases, no third-party SDKs, no ext
 ## 7. Screenshots
 
 Bắt buộc **iPhone 6.9"**: 1320 × 2868 px (hoặc bộ 6.5": 1284 × 2778 px). Cần 3–10 ảnh, ảnh dọc.
-Gợi ý 5 ảnh: màn hình chính · bản đồ 5 đảo · đang chơi (bóng bay lên) · màn kết quả có sao/vương miện · chọn phép tính ở chế độ Luyện tập.
 
-Cách chụp đúng kích thước ngay trên Windows (không cần iPhone):
+**Đã có sẵn 5 ảnh đúng kích thước** trong `store/screenshots/` — kéo thả vào App Store Connect theo đúng thứ tự tên file:
+
+1. `1_choi_game.png` — đang chơi, bóng bay mang đáp án
+2. `2_ket_qua_vuong_mien.png` — 3 sao, nhận vương miện, kỷ lục mới
+3. `3_ban_do_5_dao.png` — bản đồ phiêu lưu, 3/5 vương miện
+4. `4_trang_chu.png` — trang chủ: Phiêu lưu + Luyện tập
+5. `5_ban_do_man_trum.png` — bản đồ trước màn trùm (dự phòng)
+
+Ảnh được chụp tự động từ bản web của game (Chrome, khung 440 × 956 @3x) với tiến độ nạp sẵn. Phông chữ trên iPhone thật hơi khác một chút; khi đã có TestFlight có thể thay bằng ảnh chụp từ máy thật nếu muốn.
+
+Muốn tự chụp thêm ngay trên Windows (không cần iPhone):
 1. `flutter run -d chrome`
 2. Trong Chrome bấm F12 → biểu tượng điện thoại (Toggle device toolbar) → **Dimensions: Edit… → Add custom device**: Width `440`, Height `956`, Device pixel ratio `3` → chọn thiết bị đó.
 3. Chơi tới màn muốn chụp → bấm `Ctrl+Shift+P` → gõ **Capture screenshot** → được ảnh đúng 1320 × 2868.
