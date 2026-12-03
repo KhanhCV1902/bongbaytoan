@@ -7,6 +7,29 @@
 #      App của bạn > App Information > General Information > Apple ID.
 
 workflows:
+  # Build thử bản iOS KHÔNG ký — không cần tài khoản Apple.
+  # Dùng để kiểm tra project build được trên Flutter/Xcode mới nhất.
+  # Chạy tay: Codemagic > Start new build > chọn workflow này.
+  ios-check:
+    name: iOS – Build thử (không ký)
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Cài package Flutter
+        script: flutter pub get
+      - name: Kiểm tra code
+        script: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - name: Chạy test
+        script: flutter test
+      - name: Build iOS (không ký)
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - /tmp/xcodebuild_logs/*.log
+
   ios-release:
     name: iOS – TestFlight
     max_build_duration: 60
