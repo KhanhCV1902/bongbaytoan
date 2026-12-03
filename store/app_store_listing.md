@@ -25,7 +25,7 @@ Copy từng mục vào App Store Connect. Chỗ `[...]` là chỗ bạn tự đi
 ## 3. App Privacy
 
 - "Do you or your third-party partners collect data from this app?" → **No, we do not collect data from this app**
-- Privacy Policy URL: `https://[github-username].github.io/[ten-repo]/privacy.html`
+- Privacy Policy URL: `https://khanhcv1902.github.io/bongbaytoan/privacy.html`
 
 ## 4. Age Rating (bảng câu hỏi)
 
@@ -40,7 +40,7 @@ Kết quả mong đợi: **4+**, có nhãn Kids 6–8.
 
 ## 5. Version 1.0 — Trang hiển thị trên store
 
-**Support URL:** `https://[github-username].github.io/[ten-repo]/`
+**Support URL:** `https://khanhcv1902.github.io/bongbaytoan/`
 
 **Marketing URL:** (để trống)
 
