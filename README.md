@@ -1,6 +1,6 @@
-# balloon_math
+# Bóng Bay Toán
 
-A new Flutter project.
+Game Flutter luyện tính nhẩm lớp 1–5 (package: `balloon_math`).
 
 ## Getting Started
 

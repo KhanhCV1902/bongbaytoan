@@ -21,7 +21,7 @@ class BalloonMathApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Bóng Bay Đáp Án',
+      title: 'Bóng Bay Toán',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF29B6F6)),

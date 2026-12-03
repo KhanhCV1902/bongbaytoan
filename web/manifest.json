@@ -1,6 +1,6 @@
 {
-    "name": "balloon_math",
-    "short_name": "balloon_math",
+    "name": "Bóng Bay Toán",
+    "short_name": "Bóng Bay Toán",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

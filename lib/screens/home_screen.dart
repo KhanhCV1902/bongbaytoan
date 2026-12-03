@@ -644,7 +644,7 @@ class _Title extends StatelessWidget {
       height: 1.05,
       fontWeight: FontWeight.w900,
     );
-    const text = 'Bóng Bay\nĐáp Án';
+    const text = 'Bóng Bay\nToán';
     return Stack(
       children: [
         Text(
