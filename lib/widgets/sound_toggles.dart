@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
 import '../services/progress_store.dart';
 import '../services/sound_service.dart';
 import 'color_utils.dart';
@@ -20,7 +21,7 @@ class SoundToggles extends StatelessWidget {
             on: store.musicOn,
             onIcon: Icons.music_note_rounded,
             offIcon: Icons.music_off_rounded,
-            tooltip: store.musicOn ? 'Tắt nhạc' : 'Bật nhạc',
+            tooltip: store.musicOn ? strings.musicOff : strings.musicOn,
             onTap: () {
               store.musicOn = !store.musicOn;
               SoundService.instance.play(Sfx.click);
@@ -31,7 +32,7 @@ class SoundToggles extends StatelessWidget {
             on: store.sfxOn,
             onIcon: Icons.volume_up_rounded,
             offIcon: Icons.volume_off_rounded,
-            tooltip: store.sfxOn ? 'Tắt âm thanh' : 'Bật âm thanh',
+            tooltip: store.sfxOn ? strings.soundOff : strings.soundOn,
             onTap: () {
               store.sfxOn = !store.sfxOn;
               SoundService.instance.play(Sfx.click);

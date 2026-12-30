@@ -1,5 +1,9 @@
 # Bóng Bay Toán — Nội dung điền vào App Store Connect (bản 1.0)
 
+**Hướng phát hành (chốt 30/12/2026): chưa phát hành ở Việt Nam.** Trang chính là bản tiếng Anh:
+điền tên, mô tả, từ khóa và ảnh theo [app_store_listing_en.md](app_store_listing_en.md) trước. File này dùng cho
+các mục chung (1–4) và cho bản tiếng Việt thêm sau (không bắt buộc).
+
 Copy từng mục vào App Store Connect. Chỗ `[...]` là chỗ bạn tự điền.
 
 ---
@@ -11,7 +15,7 @@ Copy từng mục vào App Store Connect. Chỗ `[...]` là chỗ bạn tự đi
 | Name (tối đa 30) | `Bóng Bay Toán` |
 | Subtitle (tối đa 30) | `Bé luyện tính nhẩm lớp 1–5` |
 | Bundle ID | `com.mathkids.balloonMath` |
-| Primary Language | Vietnamese |
+| Primary Language | **English (U.S.)**; Vietnamese thêm sau cũng được |
 | Primary Category | **Education** |
 | Secondary Category | **Games → Educational** (Games → Family cũng được) |
 | Content Rights | "This app does not contain, show, or access third-party content" (âm thanh do chính project tạo ra bằng `tool/generate_sounds.dart`) |
@@ -20,7 +24,14 @@ Copy từng mục vào App Store Connect. Chỗ `[...]` là chỗ bạn tự đi
 ## 2. Pricing and Availability
 
 - Price: **Free**
-- Availability: tất cả quốc gia (hoặc chỉ Việt Nam nếu bạn muốn)
+- Availability: chọn **từng nước cụ thể**, không chọn "tất cả các nước"
+  - Bỏ **Việt Nam**: chưa có giấy phép game
+  - Bỏ **Trung Quốc**: cần số phê duyệt
+  - Bỏ **Hàn Quốc**: có thể cần mã phân loại
+  - Chọn các nước còn lại
+- Nước mới Apple mở thêm sau này: không tự động bật
+- **EU (Digital Services Act)**: phải tự khai có phải "trader" (người kinh doanh) hay không. Nếu có, địa chỉ, điện thoại và email sẽ hiện công khai trên trang app ở EU. Chưa muốn khai thì bỏ các nước EU ở lần đầu.
+- Kiểm tra lại trước khi bấm gửi duyệt: Việt Nam **không** được chọn
 
 ## 3. App Privacy
 
@@ -88,8 +99,8 @@ Bóng Bay Toán phù hợp cho học sinh tiểu học muốn luyện phản x�
 - Notes:
 
 ```
-Bóng Bay Toán is a mental-math game for primary school children (grades 1–5), in Vietnamese.
-How to play: a math problem is shown at the top; balloons carrying possible answers float up from the bottom; tap the balloon with the correct answer.
+Bóng Bay Toán is a mental-math game for primary school children (grades 1–5). It follows the device language: Vietnamese, or English on all other devices.
+How to play: a math problem is shown at the bottom; balloons carrying possible answers float up; tap the balloon with the correct answer.
 - "Phiêu lưu" (Adventure): a map of 5 islands with levels for grades 1–5. Levels unlock in order.
 - "Luyện tập" (Practice): choose an operation and a difficulty, then tap "CHƠI NGAY" (Play).
 The app has no account, no ads, no in-app purchases, no third-party SDKs, no external links, and makes no network requests. Progress is stored locally on the device only.

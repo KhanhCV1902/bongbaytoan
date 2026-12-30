@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../game/balloon_model.dart';
 import '../game/levels.dart';
 import '../game/question.dart';
+import '../l10n/strings.dart';
 import '../services/progress_store.dart';
 import '../services/sound_service.dart';
 import '../widgets/balloon_shape.dart';
@@ -32,13 +33,6 @@ class _GameScreenState extends State<GameScreen>
 
   GameConfig get _config => widget.config;
   int get totalQuestions => _config.questionCount;
-  static const _praises = [
-    'Giỏi quá!',
-    'Tuyệt vời!',
-    'Chính xác!',
-    'Xuất sắc!',
-    'Siêu quá!',
-  ];
   static const _good = Color(0xFF2E7D32);
   static const _warn = Color(0xFFEF6C00);
   static const _bad = Color(0xFFC62828);
@@ -236,7 +230,7 @@ class _GameScreenState extends State<GameScreen>
     _sendOthersAway(except: b);
     _answered++;
     _revealed = true;
-    _feedback = _praises[_rng.nextInt(_praises.length)];
+    _feedback = strings.praises[_rng.nextInt(strings.praises.length)];
     _feedbackColor = _good;
     _waiting = true;
     _waitTimer = 0.9;
@@ -251,7 +245,7 @@ class _GameScreenState extends State<GameScreen>
     b.wrongTimer = 0.45;
     _combo = 0;
     _mistakes++;
-    _feedback = 'Chưa đúng rồi, thử lại nhé!';
+    _feedback = strings.tryAgain;
     _feedbackColor = _warn;
     HapticFeedback.heavyImpact();
     SoundService.instance.play(Sfx.wrong);
@@ -263,7 +257,7 @@ class _GameScreenState extends State<GameScreen>
     _mistakes++;
     _answered++;
     _revealed = false;
-    _feedback = 'Đáp án đúng là ${_question!.answer}';
+    _feedback = strings.answerIs(_question!.answer);
     _feedbackColor = _bad;
     _sendOthersAway();
     _waiting = true;
@@ -277,7 +271,7 @@ class _GameScreenState extends State<GameScreen>
     if (_hearts == 0) {
       _gameOver = true;
       _sendOthersAway();
-      _feedback = 'Hết tim rồi!';
+      _feedback = strings.outOfHearts;
       _feedbackColor = _bad;
       _waiting = true;
       _waitTimer = 1.4;
@@ -487,7 +481,7 @@ class _GameScreenState extends State<GameScreen>
       child: Row(
         children: [
           Text(
-            'Câu ${max(1, _questionNumber)}/$totalQuestions',
+            strings.question(max(1, _questionNumber), totalQuestions),
             style: const TextStyle(
               fontWeight: FontWeight.w800,
               color: kInk,
@@ -573,18 +567,19 @@ class _GameScreenState extends State<GameScreen>
               duration: const Duration(milliseconds: 200),
               transitionBuilder: (child, anim) =>
                   ScaleTransition(scale: anim, child: child),
-              child: Text(
-                _feedback ??
-                    (_combo >= 2
-                        ? '🔥 Chuỗi đúng x$_combo!'
-                        : 'Chạm vào bóng có đáp án đúng!'),
+              child: FittedBox(
                 key: ValueKey('${_feedback ?? ''}$_combo'),
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w800,
-                  color: _feedback != null
-                      ? _feedbackColor
-                      : (_combo >= 2 ? _warn : Colors.blueGrey),
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  _feedback ??
+                      (_combo >= 2 ? strings.streak(_combo) : strings.tapHint),
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                    color: _feedback != null
+                        ? _feedbackColor
+                        : (_combo >= 2 ? _warn : Colors.blueGrey),
+                  ),
                 ),
               ),
             ),
@@ -609,9 +604,9 @@ class _GameScreenState extends State<GameScreen>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
-                'Tạm dừng',
-                style: TextStyle(
+              Text(
+                strings.paused,
+                style: const TextStyle(
                   fontSize: 32,
                   fontWeight: FontWeight.w900,
                   color: kInk,
@@ -621,14 +616,14 @@ class _GameScreenState extends State<GameScreen>
               const SoundToggles(),
               const SizedBox(height: 16),
               BigButton(
-                label: 'Chơi tiếp',
+                label: strings.resume,
                 icon: Icons.play_arrow_rounded,
                 color: const Color(0xFF43A047),
                 onPressed: () => setState(() => _paused = false),
               ),
               const SizedBox(height: 10),
               BigButton(
-                label: 'Chơi lại',
+                label: strings.playAgain,
                 icon: Icons.refresh_rounded,
                 color: const Color(0xFF1E88E5),
                 fontSize: 20,
@@ -636,7 +631,7 @@ class _GameScreenState extends State<GameScreen>
               ),
               const SizedBox(height: 10),
               BigButton(
-                label: 'Thoát',
+                label: strings.quit,
                 icon: Icons.home_rounded,
                 color: const Color(0xFFFB8C00),
                 fontSize: 20,

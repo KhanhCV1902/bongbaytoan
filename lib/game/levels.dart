@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
 import 'question.dart';
 
 /// Cấu hình một lượt chơi — dùng chung cho Luyện tập và Phiêu lưu.
@@ -42,22 +43,24 @@ class LevelSpec {
 
 class Island {
   const Island({
-    required this.name,
-    required this.grade,
+    required this.gradeNumber,
     required this.emoji,
     required this.color,
     required this.decor,
     required this.levels,
   });
 
-  final String name;
-  final String grade;
+  /// Lớp học của đảo, từ 1 đến 5.
+  final int gradeNumber;
   final String emoji;
   final Color color;
 
   /// Hình trang trí rải trên đảo.
   final List<String> decor;
   final List<LevelSpec> levels;
+
+  String get name => strings.islands[gradeNumber - 1];
+  String get grade => strings.grade(gradeNumber);
 }
 
 /// Vị trí một màn chơi: đảo thứ [island], màn thứ [index] (đều tính từ 0).
@@ -71,7 +74,6 @@ class LevelRef {
   LevelSpec get spec => islandData.levels[index];
   bool get isBoss => index == islandData.levels.length - 1;
   String get slot => 'level.$island.$index';
-  String get title => 'Đảo ${island + 1} · Màn ${index + 1}';
 
   LevelRef? get previous {
     if (index > 0) return LevelRef(island, index - 1);
@@ -120,8 +122,7 @@ const _h = Difficulty.hard;
 /// 5 hòn đảo theo lớp học, mỗi đảo 6 màn; màn cuối là màn "trùm".
 const islands = <Island>[
   Island(
-    name: 'Đảo Kẹo Ngọt',
-    grade: 'Lớp 1',
+    gradeNumber: 1,
     emoji: '🍭',
     color: Color(0xFFF48FB1),
     decor: ['🍬', '🧁', '🍭', '🍩'],
@@ -135,8 +136,7 @@ const islands = <Island>[
     ],
   ),
   Island(
-    name: 'Đảo Rừng Xanh',
-    grade: 'Lớp 2',
+    gradeNumber: 2,
     emoji: '🌴',
     color: Color(0xFF81C784),
     decor: ['🌴', '🍄', '🌳', '🌻'],
@@ -150,8 +150,7 @@ const islands = <Island>[
     ],
   ),
   Island(
-    name: 'Đảo San Hô',
-    grade: 'Lớp 3',
+    gradeNumber: 3,
     emoji: '🐚',
     color: Color(0xFF4DD0E1),
     decor: ['🐚', '🐠', '🦀', '🌊'],
@@ -165,8 +164,7 @@ const islands = <Island>[
     ],
   ),
   Island(
-    name: 'Đảo Núi Lửa',
-    grade: 'Lớp 4',
+    gradeNumber: 4,
     emoji: '🌋',
     color: Color(0xFFFF8A65),
     decor: ['🌋', '🔥', '⛰️', '🦖'],
@@ -180,8 +178,7 @@ const islands = <Island>[
     ],
   ),
   Island(
-    name: 'Đảo Mây Trời',
-    grade: 'Lớp 5',
+    gradeNumber: 5,
     emoji: '☁️',
     color: Color(0xFF9FA8DA),
     decor: ['☁️', '🌈', '⭐', '🌙'],

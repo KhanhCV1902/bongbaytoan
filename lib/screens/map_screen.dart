@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../game/levels.dart';
 import '../game/question.dart';
+import '../l10n/strings.dart';
 import '../services/progress_store.dart';
 import '../services/sound_service.dart';
 import '../widgets/big_button.dart';
@@ -102,9 +103,9 @@ class _MapScreenState extends State<MapScreen>
       SoundService.instance.play(Sfx.wrong, volume: 0.5);
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(
-          content: Text('Hãy qua màn trước để mở màn này nhé!'),
-          duration: Duration(seconds: 2),
+        ..showSnackBar(SnackBar(
+          content: Text(strings.levelLocked),
+          duration: const Duration(seconds: 2),
         ));
       return;
     }
@@ -117,6 +118,8 @@ class _MapScreenState extends State<MapScreen>
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
+      // Cao theo nội dung; mặc định bị giới hạn 9/16 nên tràn trên máy nhỏ.
+      isScrollControlled: true,
       builder: (_) => _LevelSheet(level: level),
     );
   }
@@ -170,7 +173,7 @@ class _MapScreenState extends State<MapScreen>
                 width: double.infinity,
                 child: BigButton(
                   key: const ValueKey('map-play'),
-                  label: 'CHƠI NGAY',
+                  label: strings.playNow,
                   icon: Icons.play_arrow_rounded,
                   color: const Color(0xFFFF7043),
                   fontSize: 28,
@@ -210,7 +213,7 @@ class _MapScreenState extends State<MapScreen>
                 child: Column(
                   children: [
                     ScreenHeader(
-                      title: 'Bản đồ',
+                      title: strings.map,
                       trailing: StarPill(
                         stars: _store.adventureStars,
                         max: ProgressStore.maxAdventureStars,
@@ -299,9 +302,7 @@ class _MapScreenState extends State<MapScreen>
               ],
             ),
             child: Text(
-              grand
-                  ? 'Vua Toán Học! Bé đã chinh phục cả 5 đảo'
-                  : 'Chinh phục cả 5 đảo để nhận Vương miện lớn!',
+              grand ? strings.summitDone : strings.summitGoal,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 14,
@@ -465,10 +466,10 @@ class _MapScreenState extends State<MapScreen>
                     ),
                     Text(
                       locked
-                          ? '${data.grade} · Qua đảo trước để mở'
+                          ? '${data.grade} · ${strings.islandLocked}'
                           : crowned
-                              ? '${data.grade} · Đã chinh phục!'
-                              : '${data.grade} · $done/${data.levels.length} màn',
+                              ? '${data.grade} · ${strings.islandDone}'
+                              : '${data.grade} · ${strings.levelsDone(done, data.levels.length)}',
                       maxLines: 2,
                       style: const TextStyle(
                         fontSize: 12,
@@ -626,8 +627,9 @@ class _LevelSheet extends StatelessWidget {
     final stars = ProgressStore.instance.levelStars(level);
     final best = ProgressStore.instance.levelBestScore(level);
     final opText = spec.operation == Operation.mixed
-        ? 'Trộn phép tính'
-        : 'Phép ${spec.operation.label.toLowerCase()} ${spec.operation.symbol}';
+        ? strings.mixedOperations
+        : strings.operationWithSign(
+            spec.operation.label, spec.operation.symbol);
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
       decoration: const BoxDecoration(
@@ -668,8 +670,8 @@ class _LevelSheet extends StatelessWidget {
                     children: [
                       Text(
                         level.isBoss
-                            ? 'Màn ${level.index + 1} · Màn trùm'
-                            : 'Màn ${level.index + 1}',
+                            ? strings.bossLevel(level.index + 1)
+                            : strings.level(level.index + 1),
                         style: const TextStyle(
                           fontSize: 24,
                           fontWeight: FontWeight.w900,
@@ -709,18 +711,19 @@ class _LevelSheet extends StatelessWidget {
                     text: spec.difficulty.label),
                 _InfoChip(
                     icon: Icons.help_outline_rounded,
-                    text: '${spec.questions} câu'),
+                    text: strings.questions(spec.questions)),
                 if (spec.speed > 1.0)
-                  const _InfoChip(
-                      icon: Icons.bolt_rounded, text: 'Bóng bay nhanh'),
+                  _InfoChip(
+                      icon: Icons.bolt_rounded, text: strings.fastBalloons),
                 if (best > 0)
                   _InfoChip(
-                      icon: Icons.emoji_events_rounded, text: 'Kỷ lục $best'),
+                      icon: Icons.emoji_events_rounded,
+                      text: strings.best(best)),
                 if (level.isBoss)
-                  const _InfoChip(
-                    key: ValueKey('boss-crown-hint'),
+                  _InfoChip(
+                    key: const ValueKey('boss-crown-hint'),
                     icon: Icons.workspace_premium_rounded,
-                    text: 'Thắng để nhận vương miện đảo!',
+                    text: strings.bossHint,
                   ),
               ],
             ),
@@ -728,7 +731,7 @@ class _LevelSheet extends StatelessWidget {
             SizedBox(
               width: double.infinity,
               child: BigButton(
-                label: 'CHƠI',
+                label: strings.play,
                 icon: Icons.play_arrow_rounded,
                 color: const Color(0xFFFF7043),
                 fontSize: 26,

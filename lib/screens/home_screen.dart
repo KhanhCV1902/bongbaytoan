@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../game/levels.dart';
 import '../game/question.dart';
+import '../l10n/strings.dart';
 import '../services/progress_store.dart';
 import '../services/sound_service.dart';
 import '../widgets/balloon_shape.dart';
@@ -204,13 +205,17 @@ class _HomeScreenState extends State<HomeScreen>
                       children: [
                         _LevelBars(level: d.index + 1, color: fg),
                         const SizedBox(height: 4),
-                        Text(
-                          d.label,
-                          style: TextStyle(
-                            fontSize: 22,
-                            height: 1.2,
-                            fontWeight: FontWeight.w900,
-                            color: fg,
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            d.label,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: 22,
+                              height: 1.2,
+                              fontWeight: FontWeight.w900,
+                              color: fg,
+                            ),
                           ),
                         ),
                         _ChipLabel(d.grade, selected: d == _difficulty),
@@ -223,7 +228,7 @@ class _HomeScreenState extends State<HomeScreen>
           ),
           const SizedBox(height: 18),
           BigButton(
-            label: 'CHƠI NGAY',
+            label: strings.playNow,
             icon: Icons.play_arrow_rounded,
             color: const Color(0xFFFF7043),
             fontSize: 26,
@@ -265,10 +270,10 @@ class _PanelTitle extends StatelessWidget {
               const Icon(Icons.track_changes_rounded, color: _color, size: 30),
         ),
         const SizedBox(width: 12),
-        const Expanded(
+        Expanded(
           child: Text(
-            'Luyện tập',
-            style: TextStyle(
+            strings.practice,
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w900,
               color: kInk,
@@ -387,7 +392,7 @@ class _OpButton extends StatelessWidget {
   }
 }
 
-/// Vẽ ký hiệu + − × : bằng nét bo tròn để luôn nằm chính giữa nút.
+/// Vẽ ký hiệu + − × : ÷ bằng nét bo tròn để luôn nằm chính giữa nút.
 class _SymbolPainter extends CustomPainter {
   _SymbolPainter(this.operation, this.color);
 
@@ -415,8 +420,15 @@ class _SymbolPainter extends CustomPainter {
         canvas.drawLine(c.translate(-d, d), c.translate(d, -d), stroke);
       case Operation.divide:
         final dot = Paint()..color = color;
-        canvas.drawCircle(c.translate(0, -s * 0.3), s * 0.16, dot);
-        canvas.drawCircle(c.translate(0, s * 0.3), s * 0.16, dot);
+        final bar = operation.symbol == '÷';
+        final gap = s * (bar ? 0.36 : 0.3);
+        final radius = s * (bar ? 0.13 : 0.16);
+        canvas.drawCircle(c.translate(0, -gap), radius, dot);
+        canvas.drawCircle(c.translate(0, gap), radius, dot);
+        if (bar) {
+          stroke.strokeWidth = s * 0.17;
+          canvas.drawLine(c.translate(-h, 0), c.translate(h, 0), stroke);
+        }
       case Operation.mixed:
         break;
     }
@@ -571,7 +583,7 @@ class _AdventureCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    grand ? 'Vua Toán Học!' : 'Phiêu lưu',
+                    grand ? strings.mathKing : strings.adventure,
                     style: TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w900,
@@ -581,8 +593,8 @@ class _AdventureCard extends StatelessWidget {
                   ),
                   Text(
                     grand
-                        ? 'Đã chinh phục cả 5 hòn đảo'
-                        : '${island.name} · Màn ${level.index + 1}',
+                        ? strings.allIslandsDone
+                        : '${island.name} · ${strings.level(level.index + 1)}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -644,7 +656,7 @@ class _Title extends StatelessWidget {
       height: 1.05,
       fontWeight: FontWeight.w900,
     );
-    const text = 'Bóng Bay\nToán';
+    final text = strings.titleLines;
     return Stack(
       children: [
         Text(

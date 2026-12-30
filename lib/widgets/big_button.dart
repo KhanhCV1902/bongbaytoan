@@ -12,6 +12,7 @@ class BigButton extends StatefulWidget {
     required this.onPressed,
     this.icon,
     this.fontSize = 24,
+    this.sidePadding = 28,
   });
 
   final String label;
@@ -19,6 +20,9 @@ class BigButton extends StatefulWidget {
   final Color color;
   final VoidCallback onPressed;
   final double fontSize;
+
+  /// Lề trái phải; giảm bớt ở nút hẹp để chữ không bị thu quá nhỏ.
+  final double sidePadding;
 
   @override
   State<BigButton> createState() => _BigButtonState();
@@ -47,7 +51,8 @@ class _BigButtonState extends State<BigButton> {
           bottom: _down ? 0 : _depth,
         ),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
+          padding: EdgeInsets.symmetric(
+              horizontal: widget.sidePadding, vertical: 14),
           decoration: BoxDecoration(
             color: widget.color,
             borderRadius: BorderRadius.circular(30),

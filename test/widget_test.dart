@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:balloon_math/game/balloon_model.dart';
 import 'package:balloon_math/game/levels.dart';
 import 'package:balloon_math/game/question.dart';
+import 'package:balloon_math/l10n/strings.dart';
 import 'package:balloon_math/main.dart';
 import 'package:balloon_math/screens/game_screen.dart';
 import 'package:balloon_math/screens/map_screen.dart';
@@ -51,7 +52,10 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
-  setUp(() => ProgressStore.instance = ProgressStore());
+  setUp(() {
+    ProgressStore.instance = ProgressStore();
+    strings = const VietnameseStrings();
+  });
 
   group('QuestionGenerator', () {
     final gen = QuestionGenerator(Random(42));

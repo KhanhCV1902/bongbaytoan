@@ -2,37 +2,41 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
+
 /// Phép tính mà bé chọn để luyện.
 enum Operation {
-  add('Cộng', '+', Color(0xFFFF7043)),
-  subtract('Trừ', '−', Color(0xFF42A5F5)),
-  multiply('Nhân', '×', Color(0xFF66BB6A)),
-  divide('Chia', ':', Color(0xFFAB47BC)),
-  mixed('Trộn', '★', Color(0xFFFFA000));
+  add('+', Color(0xFFFF7043)),
+  subtract('−', Color(0xFF42A5F5)),
+  multiply('×', Color(0xFF66BB6A)),
+  divide(':', Color(0xFFAB47BC)),
+  mixed('★', Color(0xFFFFA000));
 
-  const Operation(this.label, this.symbol, this.color);
+  const Operation(this._symbol, this.color);
 
-  final String label;
-  final String symbol;
+  final String _symbol;
   final Color color;
+
+  String get label => strings.operations[index];
+
+  /// Dấu của phép tính; dấu chia viết theo sách giáo khoa của từng ngôn ngữ.
+  String get symbol => this == divide ? strings.divideSign : _symbol;
 }
 
 /// Độ khó: quyết định phạm vi số, số bóng và tốc độ bay.
 enum Difficulty {
-  easy('Dễ', 'Lớp 1', 3, 9.0, Color(0xFF43A047)),
-  medium('Vừa', 'Lớp 2–3', 4, 7.5, Color(0xFFFB8C00)),
-  hard('Khó', 'Lớp 4–5', 5, 6.0, Color(0xFFE53935));
+  easy(3, 9.0, Color(0xFF43A047)),
+  medium(4, 7.5, Color(0xFFFB8C00)),
+  hard(5, 6.0, Color(0xFFE53935));
 
   const Difficulty(
-    this.label,
-    this.grade,
     this.balloonCount,
     this.riseSeconds,
     this.color,
   );
 
-  final String label;
-  final String grade;
+  String get label => strings.difficulties[index];
+  String get grade => strings.difficultyGrades[index];
 
   /// Số bóng xuất hiện mỗi câu (1 đúng, còn lại là đáp án nhiễu).
   final int balloonCount;
@@ -167,7 +171,6 @@ class QuestionGenerator {
 
   Question _divide(Difficulty d) {
     final (t, k) = _tableAndFactor(d);
-    // Dấu chia ":" theo cách viết trong sách giáo khoa tiểu học Việt Nam.
-    return Question(t * k, t, ':', k);
+    return Question(t * k, t, strings.divideSign, k);
   }
 }

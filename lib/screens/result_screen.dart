@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../game/levels.dart';
+import '../l10n/strings.dart';
 import '../services/progress_store.dart';
 import '../services/sound_service.dart';
 import '../widgets/big_button.dart';
@@ -68,30 +69,20 @@ class _ResultScreenState extends State<ResultScreen>
     super.dispose();
   }
 
-  String get _title => switch (widget.stars) {
-        3 => 'Xuất sắc!',
-        2 => 'Giỏi lắm!',
-        1 => 'Hoàn thành rồi!',
-        _ => 'Cố lên nhé!',
-      };
+  String get _title => strings.resultTitles[widget.stars];
 
   String get _subtitle {
     final level = _level;
     if (level != null && !_passed) {
-      return 'Cần ít nhất 1 ⭐ để mở màn tiếp theo. Thử lại nhé!';
+      return strings.needOneStar;
     }
     if (level != null && level.next == null) {
-      return 'Bé đã chinh phục toàn bộ bản đồ! 🎉';
+      return strings.mapDone;
     }
     if (level != null && level.isBoss) {
-      return 'Hạ màn trùm rồi! Sang đảo mới thôi!';
+      return strings.bossBeaten;
     }
-    return switch (widget.stars) {
-      3 => 'Không sai câu nào. Bé là siêu sao toán học!',
-      2 => 'Gần như hoàn hảo rồi đó!',
-      1 => 'Luyện thêm chút nữa để được 3 sao nha!',
-      _ => 'Hết tim mất rồi. Mình chơi lại nhé!',
-    };
+    return strings.resultSubtitles[widget.stars];
   }
 
   void _play(GameConfig config) {
@@ -173,20 +164,20 @@ class _ResultScreenState extends State<ResultScreen>
                                       icon: Icons.star_rounded,
                                       color: const Color(0xFFFFB300),
                                       value: '${widget.score}',
-                                      label: 'Điểm',
+                                      label: strings.score,
                                     ),
                                     _Stat(
                                       icon: Icons.check_circle_rounded,
                                       color: const Color(0xFF43A047),
                                       value:
                                           '${widget.correct}/${widget.total}',
-                                      label: 'Câu đúng',
+                                      label: strings.correct,
                                     ),
                                     _Stat(
                                       icon: Icons.local_fire_department_rounded,
                                       color: const Color(0xFFFF7043),
                                       value: 'x${widget.bestCombo}',
-                                      label: 'Chuỗi đúng',
+                                      label: strings.bestStreak,
                                     ),
                                   ],
                                 ),
@@ -237,18 +228,20 @@ class _ResultScreenState extends State<ResultScreen>
             icon: icon,
             color: color,
             fontSize: 18,
+            sidePadding: 10,
             onPressed: onTap,
           ),
         );
 
     if (level == null) {
       return [
-        primary('Chơi lại', Icons.refresh_rounded, () => _play(widget.config)),
+        primary(strings.playAgain, Icons.refresh_rounded,
+            () => _play(widget.config)),
         const SizedBox(height: 10),
         SizedBox(
           width: double.infinity,
           child: BigButton(
-            label: 'Quay lại',
+            label: strings.back,
             icon: Icons.arrow_back_rounded,
             color: const Color(0xFF1E88E5),
             fontSize: 20,
@@ -261,19 +254,20 @@ class _ResultScreenState extends State<ResultScreen>
     final canGoNext = _passed && next != null;
     return [
       if (canGoNext)
-        primary('Màn tiếp theo', Icons.arrow_forward_rounded,
+        primary(strings.nextLevel, Icons.arrow_forward_rounded,
             () => _play(next.config))
       else
-        primary('Chơi lại', Icons.refresh_rounded, () => _play(widget.config)),
+        primary(strings.playAgain, Icons.refresh_rounded,
+            () => _play(widget.config)),
       const SizedBox(height: 10),
       Row(
         children: [
           if (canGoNext) ...[
-            secondary('Chơi lại', Icons.refresh_rounded,
+            secondary(strings.playAgain, Icons.refresh_rounded,
                 const Color(0xFFFB8C00), () => _play(widget.config)),
             const SizedBox(width: 10),
           ],
-          secondary('Bản đồ', Icons.map_rounded, const Color(0xFF1E88E5),
+          secondary(strings.map, Icons.map_rounded, const Color(0xFF1E88E5),
               () => openMap(context)),
         ],
       ),
@@ -323,8 +317,8 @@ class _ResultScreenState extends State<ResultScreen>
                 children: [
                   Text(
                     grand
-                        ? 'VƯƠNG MIỆN LỚN!'
-                        : 'Nhận vương miện ${island.name}!',
+                        ? strings.grandCrown
+                        : strings.islandCrown(island.name),
                     style: TextStyle(
                       fontSize: grand ? 20 : 17,
                       fontWeight: FontWeight.w900,
@@ -336,9 +330,9 @@ class _ResultScreenState extends State<ResultScreen>
                   ),
                   const SizedBox(height: 4),
                   if (grand)
-                    const Text(
-                      'Chinh phục cả 5 đảo — Vua Toán Học!',
-                      style: TextStyle(
+                    Text(
+                      strings.grandCrownWhy,
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
                         color: Colors.white,
@@ -383,7 +377,7 @@ class _ResultScreenState extends State<ResultScreen>
           ),
           const SizedBox(width: 6),
           Text(
-            isNew ? 'Kỷ lục mới!' : 'Kỷ lục: ${widget.bestScore}',
+            isNew ? strings.newRecord : strings.record(widget.bestScore),
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w900,
@@ -446,7 +440,7 @@ class _LevelTag extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
       ),
       child: Text(
-        '${island.emoji} ${island.name} · Màn ${level.index + 1}',
+        '${island.emoji} ${island.name} · ${strings.level(level.index + 1)}',
         style: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w800,

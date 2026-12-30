@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/strings.dart';
 import '../services/sound_service.dart';
 import 'color_utils.dart';
 
@@ -109,7 +110,7 @@ class ScreenHeader extends StatelessWidget {
       children: [
         RoundIconButton(
           icon: Icons.arrow_back_rounded,
-          tooltip: 'Quay lại',
+          tooltip: strings.back,
           onTap: () => Navigator.of(context).maybePop(),
         ),
         const SizedBox(width: 12),
